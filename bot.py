@@ -600,7 +600,7 @@ class Runner:
         zones = [z for z in dealer.ZONES if z not in skip] or list(dealer.ZONES)
         self.lane_stops.clear()
         self.lane_tasks.clear()
-        self.mode = f"{label} — song song {' + '.join(zones)}"
+        self.mode = f"{label} — parallel {' + '.join(zones)}"
         await self.say(f"🔀 Running in parallel on {len(zones)} servers: {', '.join(zones)}"
                        + (f" (skipping {', '.join(skip)}, stopped individually)" if skip else "")
                        + "\nStop one server: /stop baby or /stop crashley")

@@ -35,6 +35,27 @@ It talks to the Solana network and the game's API directly. You don't need a bro
   - Shares one round watcher per server, so several bots on one host don't trigger rate limits.
 - **Quiet mode:** only wins/losses, chain summaries, errors and alerts.
 
+## Screenshots
+
+| `/settings`: every option on one screen | `/status`, results and a 🔔 high-round alert |
+|---|---|
+| ![Settings](docs/images/settings.png) | ![Status and results](docs/images/status.png) |
+
+_Real numbers from a running bot; the wallet address is hidden._
+
+A typical stretch of Crash results: most rounds bust early, and big multipliers are rare. That is why the bot waits for signals instead of betting every round.
+
+```
+🔴  1.19x  🟢  3.14x  🔴  1.22x  🔴  1.54x  🔴  1.07x
+🟢  2.08x  🔴  1.29x  🔴  1.20x  🟢  2.10x  🔴  1.41x
+🔴  1.12x  🟡 15.71x  🔴  1.34x  🟢  2.55x  🟢  4.96x
+🟢  2.94x  🟡 43.46x  🟢  6.57x  🟡 26.49x  🔴  1.76x
+🟢  2.01x  🟡 29.20x  🟢  2.46x  🟢  2.16x  🔴  1.27x
+🟢  4.49x  🔴  1.78x  🟢  6.27x  🔴  1.62x  🟡277.04x
+```
+
+🔴 < 2x · 🟢 2x–10x · 🟡 ≥ 10x
+
 ## Requirements
 
 - A Linux host with Python ≥ 3.10. Ubuntu 22.04/24.04 is tested, and a 1 GB RAM VM is enough.
