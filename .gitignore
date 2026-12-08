@@ -1,0 +1,15 @@
+# secrets & runtime state
+.env
+config.json
+running.json
+settings.json
+alert.json
+options.json
+.service_name
+# python
+.venv/
+__pycache__/
+*.pyc
+# misc
+*.zip
+*.log
