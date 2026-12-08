@@ -1,5 +1,9 @@
 # DCF Crash Bot
 
+[![CI](https://github.com/danghieunghia/dcf-crash-bot/actions/workflows/ci.yml/badge.svg)](https://github.com/danghieunghia/dcf-crash-bot/actions/workflows/ci.yml)
+[![CodeQL](https://github.com/danghieunghia/dcf-crash-bot/actions/workflows/codeql.yml/badge.svg)](https://github.com/danghieunghia/dcf-crash-bot/actions/workflows/codeql.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 A Telegram-controlled auto-betting bot for the **Crash** game on [Degen Coin Flip](https://app.degencoinflip.com/crash) (Solana).
 
 It talks to the Solana network and the game's API directly. You don't need a browser, a wallet extension or a PC that stays on. A small Linux VM, such as a free cloud instance, is enough, and you control everything from Telegram on your phone.
@@ -161,6 +165,7 @@ Settings changed from Telegram are saved in `config.json` and survive restarts.
 | `solana_lite.py` | Minimal pure-Python Solana helpers: base58, PDAs, v0 transactions, Ed25519 signing |
 | `game.py` | Public rounds API reader with a cross-process cache, rate limiting and a shared round watcher |
 | `withdraw.py` | Auto/manual withdrawals with balance checks and retries |
+| `tests/` | Offline unit tests (`python -m unittest discover -s tests`) |
 
 How a bet is placed:
 

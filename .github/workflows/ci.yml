@@ -1,0 +1,48 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Python ${{ matrix.python-version }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt ruff
+
+      - name: Lint (syntax errors and undefined names)
+        run: ruff check --select E9,F63,F7,F82 --output-format=github .
+
+      - name: Compile all files
+        run: python -m compileall -q .
+
+      - name: Import smoke test
+        env:
+          # dummy values only - no real secrets are used in CI
+          TELEGRAM_TOKEN: "0:ci-dummy"
+          ALLOWED_USER_ID: "1"
+          WALLET_PUBKEY: "11111111111111111111111111111111"
+        run: python -c "import bot, chain, dealer, game, withdraw, solana_lite; print('imports ok')"
+
+      - name: Unit tests
+        run: python -m unittest discover -s tests -v
